@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Do Not Open Until March 7, 12 AM</title>
+<style>
+body {
+    background-color: #ffe6f0; /* soft pink background */
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+}
+
+h1 {
+    color: #ff69b4; /* hot pink title */
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+#timer {
+    font-size: 28px;
+    color: #ff1493; /* deeper pink for timer */
+    background: #fff0f5;
+    padding: 15px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+#message {
+    display: none;
+    width: 90%;
+    max-width: 700px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+iframe {
+    width: 100%;
+    height: 600px;
+    border: none;
+}
+</style>
+</head>
+<body>
+
+<h1>Do Not Open Until March 7, 12 AM ⏳</h1>
+<div id="timer"></div>
+
+<div id="message">
+  <!-- Replace YOUR_CANVA_LINK_HERE with your Canva link -->
+  <iframe src="YOUR_CANVA_LINK_HERE" allowfullscreen></iframe>
+</div>
+
+<script>
+// Unlock date and time: March 7, 2026 12:00 AM
+let unlockTime = new Date("March 7, 2026 00:00:00").getTime();
+
+let countdown = setInterval(function() {
+    let now = new Date().getTime();
+    let distance = unlockTime - now;
+
+    if(distance > 0){
+        let hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+        let minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+        let seconds = Math.floor((distance % (1000*60)) / 1000);
+        document.getElementById("timer").innerHTML = hours + "h " 
+            + minutes + "m " + seconds + "s left";
+    } else {
+        clearInterval(countdown);
+        document.getElementById("timer").style.display = "none";
+        document.getElementById("message").style.display = "block";
+    }
+}, 1000);
+</script>
+
+</body>
+</html>
